@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter5_hm1/favorites/favorites_page.dart';
 import 'package:flutter5_hm1/menu/menu_page.dart';
 import 'package:flutter5_hm1/navigation/bottom_menu.dart';
-import 'package:flutter5_hm1/news/ui/page/news_page.dart';
+import 'package:flutter5_hm1/feature/news/ui/page/news_page.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
