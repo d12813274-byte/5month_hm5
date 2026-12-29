@@ -4,5 +4,6 @@ abstract class NewsRemoteDataSource {
   Future<List<NewsArticleModel>> getNewsArticles({
     required String query,
     required String from,
+    int page,
   });
 }

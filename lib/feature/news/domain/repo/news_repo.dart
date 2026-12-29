@@ -4,5 +4,6 @@ abstract class NewsRepo {
   Future<List<NewsArticleEntity>> getNewsArticles({
     required String query,
     required String from,
+    int page,
   });
 }

@@ -7,9 +7,25 @@ class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
 
   Future<void> _logout(BuildContext context) async {
-    final storage = getIt<SecureStorageService>();
-    await storage.delete(SecureStorageKeys.accessToken);
-    await storage.delete(SecureStorageKeys.refreshToken);
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        content: const Text('Вы уверены?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Нет'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Да'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    await getIt<SecureStorageService>().deleteAll();
     if (!context.mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const LoginPage()),

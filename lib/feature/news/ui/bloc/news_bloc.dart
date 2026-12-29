@@ -12,11 +12,20 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
   NewsBloc(this._getNewsArticlesUseCase) : super(NewsInitial()) {
     on<LoadNewsEvent>((event, emit) => _loadNews(emit, ''));
     on<SearchNewsEvent>((event, emit) => _loadNews(emit, event.query));
+    on<LoadMoreNewsEvent>((event, emit) => _loadMore(emit));
   }
+
+  // Бесплатный NewsAPI отдаёт не больше 100 новостей: 5 страниц по 20.
+  static const int _maxPage = 5;
+
+  int _page = 1;
+  String _query = '';
 
   final GetNewsArticlesUseCase _getNewsArticlesUseCase;
 
   Future<void> _loadNews(Emitter<NewsState> emit, String query) async {
+    _page = 1;
+    _query = query;
     emit(NewsLoading());
     try {
       final List<NewsArticleEntity> articles =
@@ -26,6 +35,37 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
       print(e);
       print(s);
       emit(NewsError(message: _errorMessage(e)));
+    }
+  }
+
+  Future<void> _loadMore(Emitter<NewsState> emit) async {
+    final NewsState current = state;
+    if (current is! NewsLoaded || current.isLoadingMore || !current.hasMore) {
+      return;
+    }
+    final NewsLoaded loading = NewsLoaded(
+      articles: current.articles,
+      isLoadingMore: true,
+    );
+    emit(loading);
+    try {
+      final List<NewsArticleEntity> more = await _getNewsArticlesUseCase(
+        query: _query,
+        page: _page + 1,
+      );
+      // Пока грузили, начался новый поиск: старый ответ не нужен.
+      if (!identical(state, loading)) return;
+      _page++;
+      emit(
+        NewsLoaded(
+          articles: [...current.articles, ...more],
+          hasMore: more.isNotEmpty && _page < _maxPage,
+        ),
+      );
+    } catch (e) {
+      print(e);
+      if (!identical(state, loading)) return;
+      emit(NewsLoaded(articles: current.articles));
     }
   }
 

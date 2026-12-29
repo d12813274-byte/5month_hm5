@@ -4,6 +4,8 @@ sealed class NewsEvent {}
 
 final class LoadNewsEvent extends NewsEvent {}
 
+final class LoadMoreNewsEvent extends NewsEvent {}
+
 final class SearchNewsEvent extends NewsEvent {
   SearchNewsEvent({required this.query});
 

@@ -12,7 +12,7 @@ class BottomMenu extends StatelessWidget {
 
   static const List<_MenuItem> _items = [
     _MenuItem(icon: Icons.search, label: 'Explore'),
-    _MenuItem(icon: Icons.favorite_border, label: 'Favourite'),
+    _MenuItem(icon: Icons.article_outlined, label: 'Everything'),
     _MenuItem(icon: Icons.menu, label: 'Menu'),
   ];
 

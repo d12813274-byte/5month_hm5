@@ -24,4 +24,8 @@ class SecureStorageService {
   Future<void> delete(String key) async {
     await flutterSecureStorage.delete(key: key);
   }
+
+  Future<void> deleteAll() async {
+    await flutterSecureStorage.deleteAll();
+  }
 }

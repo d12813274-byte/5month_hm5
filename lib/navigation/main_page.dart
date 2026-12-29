@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter5_hm1/favorites/favorites_page.dart';
+import 'package:flutter5_hm1/feature/news/ui/page/every_thing_page.dart';
 import 'package:flutter5_hm1/menu/menu_page.dart';
 import 'package:flutter5_hm1/navigation/bottom_menu.dart';
 import 'package:flutter5_hm1/feature/news/ui/page/news_page.dart';
@@ -16,7 +16,7 @@ class _MainPageState extends State<MainPage> {
 
   final List<Widget> _pages = [
     NewsPage(),
-    const FavoritesPage(),
+    const EveryThingPage(),
     const MenuPage(),
   ];
 

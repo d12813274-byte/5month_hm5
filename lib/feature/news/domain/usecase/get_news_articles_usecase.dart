@@ -10,11 +10,14 @@ class GetNewsArticlesUseCase {
 
   static const String _defaultQuery = 'tesla';
 
-  Future<List<NewsArticleEntity>> call({String query = ''}) {
+  Future<List<NewsArticleEntity>> call({
+    String query = '',
+    int page = 1,
+  }) {
     final String text = query.trim().isEmpty ? _defaultQuery : query.trim();
     final DateTime weekAgo = DateTime.now().subtract(const Duration(days: 7));
     final String from =
         '${weekAgo.year}-${weekAgo.month.toString().padLeft(2, '0')}-${weekAgo.day.toString().padLeft(2, '0')}';
-    return _newsRepo.getNewsArticles(query: text, from: from);
+    return _newsRepo.getNewsArticles(query: text, from: from, page: page);
   }
 }

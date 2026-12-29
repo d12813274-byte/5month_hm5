@@ -7,9 +7,15 @@ final class NewsInitial extends NewsState {}
 final class NewsLoading extends NewsState {}
 
 final class NewsLoaded extends NewsState {
-  NewsLoaded({required this.articles});
+  NewsLoaded({
+    required this.articles,
+    this.isLoadingMore = false,
+    this.hasMore = true,
+  });
 
   final List<NewsArticleEntity> articles;
+  final bool isLoadingMore;
+  final bool hasMore;
 }
 
 final class NewsError extends NewsState {

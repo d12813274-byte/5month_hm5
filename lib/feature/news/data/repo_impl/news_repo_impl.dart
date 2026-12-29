@@ -13,10 +13,12 @@ class NewsRepoImpl implements NewsRepo {
   Future<List<NewsArticleEntity>> getNewsArticles({
     required String query,
     required String from,
+    int page = 1,
   }) async {
     final models = await _remoteDataSource.getNewsArticles(
       query: query,
       from: from,
+      page: page,
     );
     return models
         .where((model) => model.title != '[Removed]')

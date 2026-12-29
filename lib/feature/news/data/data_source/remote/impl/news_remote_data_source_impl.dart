@@ -18,6 +18,7 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   Future<List<NewsArticleModel>> getNewsArticles({
     required String query,
     required String from,
+    int page = 1,
   }) async {
     final Response response = await _dio.get(
       'v2/everything',
@@ -25,6 +26,8 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
         'q': query,
         'from': from,
         'sortBy': 'publishedAt',
+        'page': page,
+        'pageSize': 20,
         'apiKey': _apiKey,
       },
     );
